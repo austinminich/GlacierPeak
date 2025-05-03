@@ -70,6 +70,7 @@ crashlytics-build.properties
 # Packed Addressables
 /[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 
+
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
@@ -86,3 +87,7 @@ crashlytics-build.properties
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+#Stuff that i didn't make
+/[Aa]ssets/[Ff]ishnet/*
+/[Aa]ssets/TextMesh Pro/*
