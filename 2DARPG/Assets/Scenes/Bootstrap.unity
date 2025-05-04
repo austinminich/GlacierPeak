@@ -119,6 +119,55 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &162887540
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 162887542}
+  - component: {fileID: 162887541}
+  m_Layer: 0
+  m_Name: SettingsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &162887541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162887540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 578967431b8cb124faa0491198ee4d30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _master: {fileID: 24300002, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _sfx: {fileID: 6517635532653478739, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _music: {fileID: 5014686074896804082, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _dialogue: {fileID: -6786767287965526386, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _ambient: {fileID: -3690169358507772770, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+--- !u!4 &162887542
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162887540}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 698.5487, y: 298.47934, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &746233534
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,6 +268,56 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 746233535}
   _networkObjectCache: {fileID: 0}
+--- !u!1 &1518739030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1518739032}
+  - component: {fileID: 1518739033}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1518739032
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1518739030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 785.07916, y: 359.74945, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1518739033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1518739030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b15090974a97b34dbe91f4838a1d39c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _mixer: {fileID: 24100000, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _masterGrp: {fileID: 24300002, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _sfxGrp: {fileID: 6517635532653478739, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _musicGrp: {fileID: 5014686074896804082, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _dialoueGrp: {fileID: -6786767287965526386, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
+  _ambientGrp: {fileID: -3690169358507772770, guid: f7620f14538e8d648840de2552f0bf58, type: 2}
 --- !u!1 &1603846262
 GameObject:
   m_ObjectHideFlags: 0
@@ -330,7 +429,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b25c10001d2b624e9ca6e3d3829ace6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  connectionHex: {fileID: 0}
   fishySteamworks: {fileID: 1908273628}
 --- !u!4 &1850753437
 Transform:
@@ -480,3 +578,5 @@ SceneRoots:
   - {fileID: 746233536}
   - {fileID: 1908273626}
   - {fileID: 1850753437}
+  - {fileID: 1518739032}
+  - {fileID: 162887542}

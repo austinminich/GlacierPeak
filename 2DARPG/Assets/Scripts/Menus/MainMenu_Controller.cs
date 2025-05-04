@@ -97,6 +97,21 @@ public class MainMenu_Controller : MonoBehaviour
         }
     }
 
+    public void QuitButton()
+    {
+        OpenSubMenu(_confirmationMenu);
+        _gameTitle.gameObject.SetActive(false);
+        _backButton.SetActive(false); // I just want to make sure that the button doesnt show on this specific menu
+    }
+
+    public void NotQuitting()
+    {
+        GoBack();
+        _gameTitle.gameObject.SetActive(true);
+        _gameTitle.text = "Welcome BACK to the game.";
+        // bakc button should already not be appearing and GoBack() should make sure it stays hidden
+    }
+
     public void QuitGame()
     {
         Debug.Log("Quitting game.");
