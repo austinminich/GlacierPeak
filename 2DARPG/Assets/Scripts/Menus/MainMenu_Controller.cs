@@ -9,6 +9,7 @@ using UnityEditor.MemoryProfiler;
 using System.Threading.Tasks;
 using System.Collections;
 using FishNet;
+using FishNet.Managing.Server;
 
 public class MainMenu_Controller : MonoBehaviour
 {
@@ -42,6 +43,11 @@ public class MainMenu_Controller : MonoBehaviour
         _settingsMenu.SetActive(false);
         _confirmationMenu.SetActive(false);
         _backButton.SetActive(false);
+
+        AudioManager.Instance.PlaySound("Myles Smith - Nice To Meet You", 
+            AudioManager.Instance._musicGrp);
+        
+        //AudioManager.Instance.PlaySound("AK - HOLD TIGHT", AudioManager.Instance._musicGrp);
     }
 
     public void OpenSubMenu(GameObject menu)
@@ -85,11 +91,12 @@ public class MainMenu_Controller : MonoBehaviour
             // utilize this to have the joining player select a character
     }
 
-    public void StartMultiplayerGame()
+    public async void StartMultiplayerGame()
     {
         //TODO: won't force scene change because BootstrapNetwork_Manager doesn't respond to the network being created fast enough
-        ConnectionManager._instance.StartHost();
-        SceneManager.
+        ConnectionManager._instance.StartHost(); // starts host and client
+
+        await Task.Delay(200); // Seems to try and change scenes too quickly
 
         string[] scenesToClose = new string[] { "MainMenu" };
         BootstrapNetwork_Manager.ChangeNetworkScene("HomeTown", scenesToClose);
@@ -107,7 +114,7 @@ public class MainMenu_Controller : MonoBehaviour
         OpenSubMenu(_confirmationMenu);
         _gameTitle.gameObject.SetActive(false);
         _backButton.SetActive(false); // I just want to make sure that the button doesnt show on this specific menu
-        
+        AudioManager.Instance.PlaySound("waah", AudioManager.Instance._sfxGrp);
     }
 
     public void NotQuitting()

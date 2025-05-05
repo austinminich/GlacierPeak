@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using FishNet;
 using FishNet.Connection;
@@ -29,6 +30,7 @@ public class BootstrapNetwork_Manager : NetworkBehaviour
     {
         Instance.CloseScenes(scenesToClose);
         SceneLoadData sld = new SceneLoadData(sceneName);
+        
         NetworkConnection[] conns = Instance.ServerManager.Clients.Values.ToArray();
         Instance.SceneManager.LoadConnectionScenes(conns, sld);
         

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -11,7 +12,7 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance {get; private set; }
     
     [SerializeField] private AudioMixer _mixer;
-    [SerializeField] private AudioMixerGroup _masterGrp, _sfxGrp, _musicGrp, _dialoueGrp, _ambientGrp;
+    [SerializeField] public AudioMixerGroup _masterGrp, _sfxGrp, _musicGrp, _dialoueGrp, _ambientGrp;
     private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
     private List<AudioSource> activeSources = new List<AudioSource>();
 
@@ -35,8 +36,15 @@ public class AudioManager : MonoBehaviour
 
     void LoadAudioClips()
     {
-        AudioClip[] clips = Resources.LoadAll<AudioClip>("Sounds");
-        foreach (AudioClip clip in clips)
+        List<AudioClip> allClips = new List<AudioClip>(); // I hate how i have to do this
+        
+        AudioClip[] clips = Resources.LoadAll<AudioClip>("Sounds/Music");
+        allClips.AddRange(clips);
+        clips = Resources.LoadAll<AudioClip>("Sounds/Effects");
+        allClips.AddRange(clips);
+        Debug.Log($"Loaded {allClips.Count} clips");
+
+        foreach (AudioClip clip in allClips)
         {
             _audioClips[clip.name] = clip;
         }
