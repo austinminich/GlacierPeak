@@ -19,7 +19,8 @@ public class AudioSettings : MonoBehaviour
 
     public void Start()
     {
-        
+        SettingsManager.Instance.LoadAudioSettings();
+        SettingsManager.Instance.LoadGraphicSettings();
     }
 
     public void SetGrpVolume(Slider slider)

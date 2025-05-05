@@ -8,6 +8,7 @@ using HeathenEngineering.SteamworksIntegration.API;
 using UnityEditor.MemoryProfiler;
 using System.Threading.Tasks;
 using System.Collections;
+using FishNet;
 
 public class MainMenu_Controller : MonoBehaviour
 {
@@ -25,10 +26,13 @@ public class MainMenu_Controller : MonoBehaviour
     [SerializeField] GameObject _backButton;
 
     private Stack<GameObject> _menuStack;
+    private SceneManager _fishSceneManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _fishSceneManager = InstanceFinder.SceneManager;
+
         _menuStack = new Stack<GameObject>();
         _menuStack.Push(_mainMenu);
 
@@ -85,6 +89,7 @@ public class MainMenu_Controller : MonoBehaviour
     {
         //TODO: won't force scene change because BootstrapNetwork_Manager doesn't respond to the network being created fast enough
         ConnectionManager._instance.StartHost();
+        SceneManager.
 
         string[] scenesToClose = new string[] { "MainMenu" };
         BootstrapNetwork_Manager.ChangeNetworkScene("HomeTown", scenesToClose);
@@ -102,6 +107,7 @@ public class MainMenu_Controller : MonoBehaviour
         OpenSubMenu(_confirmationMenu);
         _gameTitle.gameObject.SetActive(false);
         _backButton.SetActive(false); // I just want to make sure that the button doesnt show on this specific menu
+        
     }
 
     public void NotQuitting()
@@ -109,7 +115,7 @@ public class MainMenu_Controller : MonoBehaviour
         GoBack();
         _gameTitle.gameObject.SetActive(true);
         _gameTitle.text = "Welcome BACK to the game.";
-        // bakc button should already not be appearing and GoBack() should make sure it stays hidden
+        // back button should already not be appearing and GoBack() should make sure it stays hidden
     }
 
     public void QuitGame()

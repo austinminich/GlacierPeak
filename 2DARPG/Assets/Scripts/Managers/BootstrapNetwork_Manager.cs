@@ -1,4 +1,5 @@
 using System.Linq;
+using FishNet;
 using FishNet.Connection;
 using FishNet.Managing.Scened;
 using FishNet.Object;
@@ -7,22 +8,30 @@ using UnityEngine;
 
 public class BootstrapNetwork_Manager : NetworkBehaviour
 {
-    private static BootstrapNetwork_Manager _instance;
+    public static BootstrapNetwork_Manager Instance;
+
+    private SceneManager _fishSceneManager;
 
     private void Awake()
     {
-        if(_instance != null) {
+        if(Instance != null) {
             Destroy(this);
         }
-        _instance = this;
+        Instance = this;
+    }
+
+    void Start()
+    {
+        _fishSceneManager = InstanceFinder.SceneManager;
     }
 
     public static void ChangeNetworkScene(string sceneName, string[] scenesToClose)
     {
-        _instance.CloseScenes(scenesToClose);
+        Instance.CloseScenes(scenesToClose);
         SceneLoadData sld = new SceneLoadData(sceneName);
-        NetworkConnection[] conns = _instance.ServerManager.Clients.Values.ToArray();
-        _instance.SceneManager.LoadConnectionScenes(conns, sld);
+        NetworkConnection[] conns = Instance.ServerManager.Clients.Values.ToArray();
+        Instance.SceneManager.LoadConnectionScenes(conns, sld);
+        
     }
 
     [ServerRpc(RequireOwnership = false)]
@@ -36,6 +45,7 @@ public class BootstrapNetwork_Manager : NetworkBehaviour
     {
         foreach (var sceneName in scenes)
         {
+            Debug.Log("Unloading scene: " + sceneName);
             UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(sceneName);
         }
     }

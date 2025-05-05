@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
 public class SettingsManager : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class SettingsManager : MonoBehaviour
 
     void Start()
     {
-        LoadAudioSettings();
+        //LoadAudioSettings();
     }
 
     public void LoadAudioSettings()
@@ -55,5 +56,26 @@ public class SettingsManager : MonoBehaviour
         AudioManager.Instance.SetGrpVolume("MusicVolume", music);
         AudioManager.Instance.SetGrpVolume("DialogueVolume", dialogue);
         AudioManager.Instance.SetGrpVolume("AmbientVolume", ambient);
+    }
+
+    public void LoadGraphicSettings()
+    {
+        // quality
+        // resolution
+        // window type (borderless window, fullscreen, windowed)
+        // Any additional settings?
+    }
+
+    public void ApplyGraphicSettings()
+    {
+
+    }
+
+    public void SaveGraphicSettings(int resOption, int qualityOption, int windowMode)
+    {
+        PlayerPrefs.SetInt("ResolutionIndex", resOption);
+        PlayerPrefs.SetInt("QualityIndex", qualityOption);
+        PlayerPrefs.SetInt("DisplayModeIndex", windowMode);
+        PlayerPrefs.Save();
     }
 }

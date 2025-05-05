@@ -1,0 +1,95 @@
+Game's Network notes
+key elements that require multiplayer interaction
+	- player state (position, rotation, velocity, health, mana, animations, equipped items, and abilities)
+	- enemies (position, health, ai state, animations
+	- environment interactions (doors, levers, destructible objects, loot drops
+	- combat (attack inputs, dmg calculations, hit effects, ability effects)
+	- UI and chat (player messages, party status, inventory updates)
+	- game state (level progression, quest states, global events such as bosses)
+	
+	for each mechanic ask
+		Does this need to be sync'd across all clients?
+		can it be handled locally?
+		is it deterministic (physics vs player input)?
+		
+data to sync:
+	Player
+		- transform
+		- stats
+		- inputs
+		- animations
+		- inventory
+	enemy
+		- transform
+		- state
+		- spawns/despawns (specifically WHEN)
+	world interaction
+		- objects that have a changed state (doors/chest with loot)
+		- loot
+		- events (quest objectives/boss spawns)
+	combat and abilities
+		- damage
+		- projectiles (position, velocity, collision)
+		- effects tied to abilities 
+	global state
+		- quests progress updates
+		- level (loading of scenes or areas)
+		- matchmaking (join/leave lobby state)
+		
+Benefits of FishNet
+	NetworkBehaviour
+		- this class allows to automatically Sync variables across the server
+			simply just add [SyncVar] before declaration of variable such as health
+	
+	ServerRpc and ClientRpc
+		- Use ServerRpc for clients to send inputs or actions to the server (ie. 'player pressed attack')
+		- Use ClientRpc to broadcast server-validated results to clients (ie. 'enemy took 50 damage')
+	
+	NetworkTransform
+		- use this for handling with syncing of position AND rotation as it interpolates
+		
+	SceneManagement
+		- already using but use this to sync scene loading across clients
+		
+	Prediction and Reconciliation
+		- FishNet's client-side prediction makes it feel responsive. You can change it on the server side 
+			if client's information is a mismatch to server
+
+	Observers
+		- FishNet's observer system sends data to only relevant clients (ie. only players near an enemy needs its updates)
+			very useful for large worlds or players in different scenes
+	
+Heathen's Steamworks Integration
+	SteamIDs
+		- duh
+	Lobbies
+		- not using
+	Steam Networking Sockets
+		- FishySteamworks uses steam relay for p2p. HUUUGE
+	Dedicated Servers
+		- this is a possibility now
+		
+Optimize Network Traffic
+	Reduce Frequency
+		- Sync data only when necessary (position updates 10-20x per second. health only on event)
+	Compress data
+		- use compact data types
+			'byte' for animation states
+			'short' for health
+	Batching
+		- FishNet batches messages automatically but ensure your RPCs dont spam the network
+	Relevance Filtering
+		- Utilize Fishnet observer conditions to send data ONLY to players who NEED it (outside/inside same level)
+	Deterministic Logic
+		- ensure that deterministic logic is ran on the CLIENT to reduce server load.
+	
+Test and Profile
+	Simulate Network
+		- Unity Network Simulator or Fishnet's built-in tools are available to test packet loss and jitter
+	Profile bandwidth
+		- monitor network usage in fishnet's diagnostics to ensure network is under control
+	Playtest
+		- ha.
+		
+Iterate Based on Gameplay
+	Start with MINIMAL set of synced data. Then expand from there
