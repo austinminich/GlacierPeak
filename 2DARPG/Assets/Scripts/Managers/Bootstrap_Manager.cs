@@ -1,36 +1,52 @@
+using System.Threading.Tasks;
+using FishNet;
 using FishNet.Managing;
-using HeathenEngineering.SteamworksIntegration;
-using Steamworks;
+using FishNet.Managing.Scened;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Bootstrap_Manager : MonoBehaviour
 {
-    private static Bootstrap_Manager _instance;
+    public static Bootstrap_Manager Instance { get; private set; }
+    private FishNet.Managing.Scened.SceneManager _networkSceneManager;
 
-    [SerializeField] private string _menuScene = "MainMenu";
-    [SerializeField] private NetworkManager _networkManager;
-    [SerializeField] private FishySteamworks.FishySteamworks _fishySteamworks;
-
-    protected Callback<LobbyCreated_t> LobbyCreated;
-    protected Callback<GameLobbyJoinRequested_t> JoinRequest;
-    protected Callback<LobbyEnter_t> LobbyEntered;
+    [Header("Spawn Locations")]
+    [SerializeField] private Vector3 _spawnPoint = Vector3.zero;
+    [SerializeField] private Vector3 _respawnPoint;
 
     private void Awake()
     {
-        if (_instance != null) {
+        if (Instance != null) {
             Destroy(this);
         }
-        _instance = this;
+        Instance = this;
+        DontDestroyOnLoad(this);
     }
 
     public void Start()
     {
-        
+        _networkSceneManager = InstanceFinder.SceneManager;
     }
 
-    public void GoToMainMenu()
+    public void LoadMainMenu()
     {
-        SceneManager.LoadScene(_menuScene, LoadSceneMode.Additive);
+        UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu", LoadSceneMode.Additive);
+    }
+
+    public void UnloadLocalScene(string sceneName)
+    {
+        UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(sceneName);
+    }
+
+    public void LoadSceneGlobal(string sceneName)
+    {
+        SceneLoadData sld = new SceneLoadData(sceneName);
+        _networkSceneManager.LoadGlobalScenes(sld);
+    }
+
+    public void UnloadSceneGlobal(string sceneName)
+    {
+        SceneUnloadData sld = new SceneUnloadData(sceneName);
+        _networkSceneManager.UnloadGlobalScenes(sld);
     }
 }

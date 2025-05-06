@@ -17,12 +17,13 @@ public class SettingsManager : MonoBehaviour
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(this);
     }
 
     void Start()
     {
-        //LoadAudioSettings();
+        LoadAudioSettings();
+        LoadGraphicSettings();
     }
 
     public void LoadAudioSettings()
@@ -35,7 +36,6 @@ public class SettingsManager : MonoBehaviour
         float ambient = PlayerPrefs.GetFloat("AmbientVolume", DEFAULT_VOLUME);
 
         ApplyAudioSettings(master, sfx, music, dialogue, ambient);
-        Debug.Log("Applied player audio settings.");
     }
 
     public void SaveAudioSettings(float master, float sfx, float music, float dialogue, float ambient)
@@ -56,10 +56,12 @@ public class SettingsManager : MonoBehaviour
         AudioManager.Instance.SetGrpVolume("MusicVolume", music);
         AudioManager.Instance.SetGrpVolume("DialogueVolume", dialogue);
         AudioManager.Instance.SetGrpVolume("AmbientVolume", ambient);
+        Debug.Log("Applied player audio settings.");
     }
 
     public void LoadGraphicSettings()
     {
+        // TODO: 
         // quality
         // resolution
         // window type (borderless window, fullscreen, windowed)

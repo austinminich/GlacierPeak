@@ -16,17 +16,18 @@ public class AudioManager : MonoBehaviour
     private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
     private List<AudioSource> activeSources = new List<AudioSource>();
 
+    private void Awake()
+    {
+        if (Instance != null) {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(this);
+    }
+
     public void Start()
     {
-        if (Instance != null) { // Singleton
-            Destroy(this);
-        }
-        else 
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject); // Persists forever
-        }
-
         // Load audio files
         LoadAudioClips();
 

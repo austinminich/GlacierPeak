@@ -17,10 +17,10 @@ public class AudioSettings : MonoBehaviour
 
     [SerializeField] AudioMixer _mixer;
 
-    public void Start()
+    private void Awake()
     {
-        SettingsManager.Instance.LoadAudioSettings();
-        SettingsManager.Instance.LoadGraphicSettings();
+        //SettingsManager.Instance.LoadAudioSettings();
+        //SettingsManager.Instance.LoadGraphicSettings();
     }
 
     public void SetGrpVolume(Slider slider)

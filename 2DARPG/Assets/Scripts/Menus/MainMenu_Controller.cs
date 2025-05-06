@@ -27,13 +27,10 @@ public class MainMenu_Controller : MonoBehaviour
     [SerializeField] GameObject _backButton;
 
     private Stack<GameObject> _menuStack;
-    private SceneManager _fishSceneManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _fishSceneManager = InstanceFinder.SceneManager;
-
         _menuStack = new Stack<GameObject>();
         _menuStack.Push(_mainMenu);
 
@@ -44,10 +41,10 @@ public class MainMenu_Controller : MonoBehaviour
         _confirmationMenu.SetActive(false);
         _backButton.SetActive(false);
 
-        AudioManager.Instance.PlaySound("Myles Smith - Nice To Meet You", 
-            AudioManager.Instance._musicGrp);
+        //AudioManager.Instance.PlaySound("Myles Smith - Nice To Meet You", 
+            //AudioManager.Instance._musicGrp);
         
-        //AudioManager.Instance.PlaySound("AK - HOLD TIGHT", AudioManager.Instance._musicGrp);
+        AudioManager.Instance.PlaySound("AK - HOLD TIGHT", AudioManager.Instance._musicGrp);
     }
 
     public void OpenSubMenu(GameObject menu)
@@ -91,21 +88,17 @@ public class MainMenu_Controller : MonoBehaviour
             // utilize this to have the joining player select a character
     }
 
-    public async void StartMultiplayerGame()
+    public void StartMultiplayerGame()
     {
-        //TODO: won't force scene change because BootstrapNetwork_Manager doesn't respond to the network being created fast enough
-        ConnectionManager._instance.StartHost(); // starts host and client
-
-        await Task.Delay(200); // Seems to try and change scenes too quickly
-
-        string[] scenesToClose = new string[] { "MainMenu" };
-        BootstrapNetwork_Manager.ChangeNetworkScene("HomeTown", scenesToClose);
+        // Changes scenes, unloads main menu scene
+        BootstrapNetwork_Manager.Instance.StartMultiplayerGame();
     }
 
     public void JoinMultiplayerGame(TMP_InputField hostID)
     {
         if (hostID.text != null) {
             ConnectionManager._instance.StartConnection(hostID);
+            Bootstrap_Manager.Instance.UnloadLocalScene("MainMenu");
         }
     }
 

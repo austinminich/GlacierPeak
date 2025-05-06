@@ -268,6 +268,9 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: 746233535}
   _networkObjectCache: {fileID: 0}
+  _playerPrefab: {fileID: -8466518446290163490, guid: d23d5a9102e2cb347b53fc68badf2879, type: 3}
+  _spawnPoint: {x: 0, y: 0, z: 0}
+  _respawnPoint: {x: 0, y: 0, z: 0}
 --- !u!1 &1518739030
 GameObject:
   m_ObjectHideFlags: 0
@@ -354,14 +357,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1603846264}
         m_TargetAssemblyTypeName: Bootstrap_Manager, Assembly-CSharp
-        m_MethodName: GoToMainMenu
+        m_MethodName: LoadMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: MainMenu
           m_BoolArgument: 0
         m_CallState: 2
   evtSteamInitializationError:
@@ -382,9 +385,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869167ccf51e3ce4190fc708d5466122, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _menuScene: MainMenu
-  _networkManager: {fileID: 1908273630}
-  _fishySteamworks: {fileID: 1908273628}
+  _spawnPoint: {x: 0, y: 0, z: 0}
+  _respawnPoint: {x: 0, y: 0, z: 0}
 --- !u!4 &1603846265
 Transform:
   m_ObjectHideFlags: 0
@@ -518,17 +520,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28b19962fe839804180bd02ce1a545f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1908273630 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7443408887813606050, guid: 0b650fca685f2eb41a86538aa883e4c1, type: 3}
-  m_PrefabInstance: {fileID: 1908273626}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2c95dfde7d73b54dbbdc23155d35d36, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -537,5 +528,5 @@ SceneRoots:
   - {fileID: 746233536}
   - {fileID: 1908273626}
   - {fileID: 1850753437}
-  - {fileID: 1518739032}
   - {fileID: 162887542}
+  - {fileID: 1518739032}

@@ -196,7 +196,7 @@ MonoBehaviour:
     Position: 1
     Rotation: 1
     Scale: 0
-  _interpolation: 2
+  _interpolation: 5
   _extrapolation: 2
   _enableTeleport: 0
   _teleportThreshold: 1
@@ -233,7 +233,7 @@ MonoBehaviour:
   _componentIndexCache: 255
   _addedNetworkObject: {fileID: -8466518446290163490}
   _networkObjectCache: {fileID: 0}
-  _moveSpeed: 10
+  _moveSpeed: 5
   _dashMultiplier: 0
   _groundCheckRadius: 0.2
   _groundLayer:

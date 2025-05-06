@@ -1,4 +1,9 @@
+TITLE: Fractured Peak
+	End of the game: the peak fractures and enables endgame "maps"
+
+
 Game's Network notes
+
 key elements that require multiplayer interaction
 	- player state (position, rotation, velocity, health, mana, animations, equipped items, and abilities)
 	- enemies (position, health, ai state, animations

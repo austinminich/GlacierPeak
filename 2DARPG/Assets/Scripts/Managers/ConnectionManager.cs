@@ -1,3 +1,6 @@
+using System;
+using FishNet.Managing;
+using FishNet.Transporting;
 using HeathenEngineering.SteamworksIntegration;
 using HeathenEngineering.SteamworksIntegration.API;
 using TMPro;
@@ -16,9 +19,12 @@ public class ConnectionManager : MonoBehaviour
             Destroy(_instance);
         }
         _instance = this;
-
         DontDestroyOnLoad(this);
+        
+        fishySteamworks.OnClientConnectionState += OnConnectionAttempt;
     }
+
+    
 
     public void StartHost() 
     {
@@ -43,6 +49,11 @@ public class ConnectionManager : MonoBehaviour
         fishySteamworks.SetClientAddress(hostUser.id.ToString());
         fishySteamworks.StartConnection(false);
         Debug.Log("Connecting to: " + hostUser.Name + "...");
+    }
+
+    private void OnConnectionAttempt(ClientConnectionStateArgs args)
+    {
+        
     }
 
     public static string GetHostID()
