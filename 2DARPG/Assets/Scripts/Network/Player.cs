@@ -1,70 +1,192 @@
+using System;
+using System.Runtime.CompilerServices;
+using FishNet.Component.Transforming;
+using FishNet.Component.Transforming.Beta;
 using FishNet.Object;
 using FishNet.Object.Synchronizing;
+using Steamworks;
+using Unity.VisualScripting;
+using UnityEditor.Callbacks;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : NetworkBehaviour
 {
-    [SerializeField] private float _moveSpeed;
-    [SerializeField] private float _dashSpeed;
+    [SerializeField] private float _moveSpeed = 10f;
+    [SerializeField] private float _dashMultiplier = 2f;
     [SerializeField] private float _groundCheckRadius = 0.2f;
     [SerializeField] private LayerMask _groundLayer;
 
+    [SerializeField] private float _maxHealth = 100f;
+    [SerializeField] private float _attkDmg = 10f;
+    [SerializeField] private float _attkCooldown = 0.5f;
+ 
+    [SerializeField] private PlayerInput _playerInput;
     private Rigidbody2D _rb;
     private SpriteRenderer _spriteRenderer;
-    private Vector2 _velocity;
-    private Vector2 _lastMoveDirection;
+    private Animator _animator;
+
+    private Vector2 _moveInput;
+    private float _lastAttkTime;
+    private bool _isDashing = false;
+
+    // Network
+    private readonly SyncVar<CSteamID> _steamID = new SyncVar<CSteamID>();
+    private readonly SyncVar<string> _playerName = new SyncVar<string>();
+    private readonly SyncVar<float> _currHealth = new SyncVar<float>();
+    
+    
+    private Vector3 _spawnPosition; // track distance from spawn
+    private Vector3 _targetPosition;
+    private bool _hasNewPosition;
 
     //SyncVar for Sprite fdirection
-    //private SyncVar<int> _facingDirection = new SyncVar<int>(0); // (0-7)
+    //private SyncVar<int> _facingDirection = new SyncVar<int>(); // (0-7)
 
-    private void Awake()
+    private void Start()
     {
-        _rb = GetComponent<Rigidbody2D>();
-        _spriteRenderer = GetComponent<SpriteRenderer>();
+        if (GetComponent<NetworkTransform>() == null) {
+            Debug.LogError("NetworkTransform missing on player prefab");
+        }
+        else {
+            Debug.LogError("NetworkTransform configured for player");
+        }
+    }
 
-        // Kinematic enabled for prediction
-        _rb.useFullKinematicContacts = true;
-        _lastMoveDirection = Vector2.down;
+    private void OnEnable()
+    {
+        if (_playerInput != null) {
+            Debug.Log("Subscribed to PlayerInput.onActionTriggered");
+            // Subscribe to input events
+            _playerInput.onActionTriggered += HandleInput;
+        }
+        else {
+            Debug.LogError("PlayerInput component is not assigned.");
+        }
+        
+    }
+
+    private void OnDisable()
+    {
+        _playerInput.onActionTriggered -= HandleInput;
+        Debug.Log("UNSUBSCRIBED INPUT");
     }
 
     public override void OnStartClient()
     {
         base.OnStartClient();
-        if(!IsOwner)
+        InitComponents();
+
+        if(IsOwner && IsClientInitialized)
         {
+            string steamName = SteamFriends.GetPersonaName();
+            ServerSetPlayerData(steamName, SteamUser.GetSteamID());
+            
+        }
+        else {
             // Disable physics for non-owner
             _rb.useFullKinematicContacts = false;
         }
     }
 
-/*
-    private void Update()
+    private void InitComponents()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        _rb.bodyType = RigidbodyType2D.Dynamic;
+        _rb.useFullKinematicContacts = true; // Kinematic enabled for prediction? TODO
+        _rb.gravityScale = 0f; // disabling gravity so make the assumption that it's spawned on the ground
+        _rb.linearDamping = 0f; // same as _rb.drag?
+        _rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        _rb.interpolation = RigidbodyInterpolation2D.None;
+
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+        _animator = GetComponent<Animator>();
+
+        if(IsServerStarted)
+        {
+            _currHealth.Value = _maxHealth;
+        }
+        _spawnPosition = transform.position;
+
+        Debug.Log($"Initialized moveSpeed: {_moveSpeed}, Rigidbody2D Interpolation: {_rb.interpolation}");
+    }
+
+    private void HandleInput(InputAction.CallbackContext context)
     {
         if (!IsOwner) return;
-
-        // get x position from moving horizontal input
-        float moveX;
-        float moveY;
-        Vector2 move = new Vector2(moveX, moveY).normalized * _moveSpeed;
-
-        // Update sprite facing direction
-        if (move != Vector2.Zero)
+        // Debug.Log($"Input Action Triggered: {context.action.name}, Phase: {context.phase}, Value: {context.ReadValueAsObject()}");
+        switch(context.action.name)
         {
-            _lastMoveDirection = move;
-            int newDirection = GetFacingDirection(_lastMoveDirection);
-            if (newDirection != _facingDirection)
-            {
-                UpdateDirectionServer(newDirection);
+            
+            case "Move": // Need to check if held down
+                if (context.performed || context.started)
+                {
+                    //Debug.Log("Moving");
+                    _moveInput = context.ReadValue<Vector2>();
+                }
+                else if (context.canceled)
+                {
+                    _moveInput = Vector2.zero; // Reset input when move action is released
+                }
+                break;
+
+            case "Dash":
+                Debug.Log("Player Dashed");
+                break;
+
+            case "Attack":
+                if (context.performed && Time.time >= _lastAttkTime + _attkCooldown)
+                {
+                    ServerAttack();
+                    _lastAttkTime = Time.time;
+                }
+                break;
+            case "Look":
+                break;
+
+            default:
+                Debug.Log($"Unahndled input for action: {context.action.name}");
+                break;
+        }
+    }
+
+    private void Update()
+    {
+        if (!IsOwner) return; // Only handle updating your own object
+
+        if(_moveInput.x != 0)
+        {
+            _spriteRenderer.flipX = (_moveInput.x < 0);
+        }
+
+        // UpdateAnimator();
+
+        // Log distance from spawn to track jitter
+        float distanceFromSpawn = Vector3.Distance(transform.position, _spawnPosition);
+        // Debug.Log($"Distance from spawn: {distanceFromSpawn}, MovementInput: {movementInput}, Position: {rb.position}");
+    }
+
+    private void FixedUpdate()
+    {
+        if(_rb == null) return;
+        if (IsOwner)
+        {
+            //Move player
+            float currSpeed = _moveSpeed * (_isDashing ? _dashMultiplier : 1f);
+            _rb.linearVelocity = _moveInput.normalized * currSpeed;
+
+            if (_moveInput == Vector2.zero) {
+                // No input
+                _rb.linearVelocity = Vector2.zero;
             }
         }
 
-        // perform the move
-        _rb.MovePosition(_rb.position + move * Time.deltaTime);
+        // Non-owner movement handled by NetworkTransform
     }
-*/
-    private void LateUpdate()
+
+    private void UpdateAnimator()
     {
-        // Update sprite direction
+        throw new NotImplementedException();
     }
 
     private int GetFacingDirection(Vector2 direction)
@@ -79,30 +201,54 @@ public class Player : NetworkBehaviour
         return Mathf.RoundToInt(angle / 45f) % 8;
     }
 
-    // Prediction and reconciliation
-    public void Move() 
+    // [ServerRpc(RequireOwnership = true)]
+    private void ServerAttack()
     {
-        if (!IsOwner) return;
-
-        // Collect inputs
-        float moveX = Input.GetAxisRaw("Horizontal");
-        float moveY = Input.GetAxisRaw("Vertical");
-        Vector2 moveDirection = new Vector2(moveX, moveY).normalized;
-
-        // Update direction if moving
-        int direction = 0;// TODO: 0 shoiuld be _facingDirection once syncvar<int> is figured out
-        if (moveDirection != Vector2.zero)
-        {
-            direction = GetFacingDirection(moveDirection);
-        }
-
-        // Create move data
-        MoveData md = new MoveData
-        {
-            MoveDirection = moveDirection,
-            FacingDirection = direction
-        };
+        throw new NotImplementedException();
     }
+
+    [ServerRpc(RequireOwnership = true)] // Owner of this object (player) sending the following method as a message to the server
+    private void ServerSetPlayerData(string name, CSteamID id)
+    {
+        _playerName.Value = name;
+        _steamID.Value = id;
+    }
+
+    [Server]
+    public void TakeDamage(float dmg)
+    {
+        if (!IsServerInitialized) return; // Don't die if we're not connected to a server and it isnt started
+        _currHealth.Value = Mathf.Max(0, _currHealth.Value - dmg);
+        ObserversUpdateHealth(_currHealth.Value);
+
+        if (_currHealth.Value <= 0)
+        {
+            ObserversDie();
+        }
+    }
+
+    [ObserversRpc]
+    private void ObserversPlayAnimation(string animName)
+    {
+        _animator.SetTrigger(animName);
+    }
+
+    [ObserversRpc]
+    private void ObserversUpdateHealth(float value)
+    {
+        // Update any UI elements for receving object
+    }
+
+    [ObserversRpc]
+    private void ObserversDie()
+    {
+        gameObject.SetActive(false);
+        // Deal with respawning here
+    }
+
+    public float GetCurrentHealth() => _currHealth.Value;
+    public string GetPlayerName() => _playerName.Value;
+    public CSteamID GetSteamID() => _steamID.Value;
 }
 
 // Data structs for network prediction?
