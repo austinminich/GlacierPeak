@@ -98,7 +98,7 @@ public class MainMenu_Controller : MonoBehaviour
     public void OnStartMultiplayerGameButton()
     {   
         // clicked audio?
-        NetworkLobbyManager.Instance.CreateLobby();
+        GameManager.Instance.CreateLobby();
     }
 
     public void JoinMultiplayerGame(TMP_InputField hostID)

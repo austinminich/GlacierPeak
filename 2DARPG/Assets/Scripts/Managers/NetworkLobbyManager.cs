@@ -43,12 +43,6 @@ public class NetworkLobbyManager : NetworkBehaviour
         _lobbyManager.evtEnterFailed.AddListener(OnLobbyEnterFailed);
     }
 
-    public void CreateLobby(int maxPlayers = 4)
-    {
-        _lobbyManager.Create(ELobbyType.k_ELobbyTypeFriendsOnly, maxPlayers);
-        Debug.Log("Creating steam lobby...");
-    }
-
     public void JoinLobby(string lobbyId)
     {
         if(!ulong.TryParse(lobbyId, out ulong steamId))
