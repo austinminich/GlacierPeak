@@ -13,6 +13,8 @@ using FishNet.Managing.Server;
 
 public class MainMenu_Controller : MonoBehaviour
 {
+    public static MainMenu_Controller Instance { get; private set; }
+
     [Header("Menus")]
     [SerializeField] GameObject _mainMenu;
     [SerializeField] GameObject _multiplayerMenu;
@@ -61,6 +63,11 @@ public class MainMenu_Controller : MonoBehaviour
         }
     }
 
+    public void UpdateLobbyUI(string status)
+    {
+        
+    }
+
     public void GoBack()
     {
         if (_menuStack.Count > 1)
@@ -90,36 +97,13 @@ public class MainMenu_Controller : MonoBehaviour
 
     public void OnStartMultiplayerGameButton()
     {   
-        if (Bootstrap_Manager.Instance == null)
-        {
-            Debug.LogError("BootstrapNetworkManager.Instance is null");
-            return;
-        }
-
-        var activated = Bootstrap_Manager.Instance.ActivateGameObject("BootstrapNetworkManager", "Bootstrap");
-        if (!activated)
-        {
-            Debug.LogError("Failed to activate BootstrapManager");
-        }
-
-        if (BootstrapNetwork_Manager.Instance == null)
-        {
-            Debug.LogError("BootstrapNetwork_Manager.Instance is null!!!!!!");
-            return;
-        }
-        
-        // Changes scenes, unloads main menu scene AND START
-        if (!BootstrapNetwork_Manager.Instance._isLoading) {
-            BootstrapNetwork_Manager.Instance.StartMultiplayerGame();
-        }
+        // clicked audio?
+        NetworkLobbyManager.Instance.CreateLobby();
     }
 
     public void JoinMultiplayerGame(TMP_InputField hostID)
     {
-        if (hostID.text != null) {
-            ConnectionManager.Instance.StartConnection(hostID);
-            Bootstrap_Manager.Instance.UnloadLocalScene("MainMenu");
-        }
+        
     }
 
     public void QuitButton()
