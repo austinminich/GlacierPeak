@@ -271,6 +271,7 @@ MonoBehaviour:
   _playerPrefab: {fileID: -8466518446290163490, guid: d23d5a9102e2cb347b53fc68badf2879, type: 3}
   _spawnPoint: {x: 0, y: 0, z: 0}
   _respawnPoint: {x: 0, y: 0, z: 0}
+  _isLoading: 0
 --- !u!1 &1518739030
 GameObject:
   m_ObjectHideFlags: 0
@@ -495,10 +496,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7443408887813606050, guid: 0b650fca685f2eb41a86538aa883e4c1, type: 3}
-      propertyPath: _spawnablePrefabs
-      value: 
-      objectReference: {fileID: 11400000, guid: 68080201efd9dd247a43a660c8973733, type: 2}
     - target: {fileID: 7443408887813606051, guid: 0b650fca685f2eb41a86538aa883e4c1, type: 3}
       propertyPath: m_Name
       value: NetworkManager

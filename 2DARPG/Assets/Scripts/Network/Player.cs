@@ -43,13 +43,26 @@ public class Player : NetworkBehaviour
     //SyncVar for Sprite fdirection
     //private SyncVar<int> _facingDirection = new SyncVar<int>(); // (0-7)
 
+    private void Awake()
+    {
+        _playerInput = GetComponent<PlayerInput>();
+        if (_playerInput == null)
+        {
+            Debug.LogError("PlayerINput component missing on player prefab!");
+            return;
+        }
+        _playerInput.neverAutoSwitchControlSchemes = true;
+
+        Debug.Log($"Player {gameObject.name} assigned control scheme: {_playerInput.currentControlScheme}");
+    }
+
     private void Start()
     {
         if (GetComponent<NetworkTransform>() == null) {
             Debug.LogError("NetworkTransform missing on player prefab");
         }
         else {
-            Debug.LogError("NetworkTransform configured for player");
+            Debug.Log("NetworkTransform configured for player");
         }
     }
 
@@ -244,6 +257,14 @@ public class Player : NetworkBehaviour
     {
         gameObject.SetActive(false);
         // Deal with respawning here
+    }
+
+    private void OnDestroy()
+    {
+        if(_playerInput != null)
+        {
+            _playerInput.DeactivateInput();
+        }
     }
 
     public float GetCurrentHealth() => _currHealth.Value;

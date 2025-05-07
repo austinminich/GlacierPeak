@@ -9,17 +9,21 @@ using UnityEngine;
 
 public class ConnectionManager : MonoBehaviour
 {
-    public static ConnectionManager _instance; // Singleton
+    public static ConnectionManager Instance; // Singleton
     private string _hostHex;
     [SerializeField] private FishySteamworks.FishySteamworks fishySteamworks;
+    private bool _isServerStarted, _isClientStarted, _isStartingServer;
+
+    public bool IsHostReady => _isServerStarted && _isClientStarted;
 
     public void Awake()
     {
-        if (_instance != null) {
-            Destroy(_instance);
+        if (Instance != null) {
+            Destroy(Instance);
+            return;
         }
-        _instance = this;
-        DontDestroyOnLoad(this);
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
         
         fishySteamworks.OnClientConnectionState += OnConnectionAttempt;
     }
@@ -29,9 +33,17 @@ public class ConnectionManager : MonoBehaviour
     public void StartHost() 
     {
         var user = UserData.Get();
+        if (user == null)
+        {
+            Debug.LogError("Invalid user data for host");
+        }
         _hostHex = user.ToString();
+        _isServerStarted = false;
+        _isClientStarted = false;
+        _isStartingServer = true;
 
         fishySteamworks.StartConnection(true); // First start server (true)
+        _isStartingServer = false;
         fishySteamworks.StartConnection(false); // then connect as client
     }
 
@@ -47,17 +59,43 @@ public class ConnectionManager : MonoBehaviour
         }
 
         fishySteamworks.SetClientAddress(hostUser.id.ToString());
+        _isStartingServer = false; // Client connection
         fishySteamworks.StartConnection(false);
-        Debug.Log("Connecting to: " + hostUser.Name + "...");
+        Debug.Log($"Connecting to: {hostUser.Name}...");
     }
 
     private void OnConnectionAttempt(ClientConnectionStateArgs args)
     {
-        
+        if (args.ConnectionState == LocalConnectionState.Started) 
+        {
+            if (_isStartingServer)
+            {
+                _isServerStarted = true;
+                Debug.Log("Server connection started");
+            }
+            else {
+                _isClientStarted = true;
+                Debug.Log("Client connection started");
+            }
+        }
+        else if (args.ConnectionState == LocalConnectionState.Stopped)
+        {
+            if (_isStartingServer)
+                _isServerStarted = false;
+            else
+                _isServerStarted = true;
+            Debug.Log($"{(_isStartingServer ? "Server" : "Client")} connection stopped.");
+        }
     }
 
     public static string GetHostID()
     {
-        return _instance._hostHex;
+        return Instance._hostHex;
+    }
+
+    private void OnDestroy()
+    {
+        if (fishySteamworks != null)
+            fishySteamworks.OnClientConnectionState -= OnConnectionAttempt;
     }
 }

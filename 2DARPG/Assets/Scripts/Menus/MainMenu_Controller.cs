@@ -88,16 +88,36 @@ public class MainMenu_Controller : MonoBehaviour
             // utilize this to have the joining player select a character
     }
 
-    public void StartMultiplayerGame()
-    {
-        // Changes scenes, unloads main menu scene
-        BootstrapNetwork_Manager.Instance.StartMultiplayerGame();
+    public void OnStartMultiplayerGameButton()
+    {   
+        if (Bootstrap_Manager.Instance == null)
+        {
+            Debug.LogError("BootstrapNetworkManager.Instance is null");
+            return;
+        }
+
+        var activated = Bootstrap_Manager.Instance.ActivateGameObject("BootstrapNetworkManager", "Bootstrap");
+        if (!activated)
+        {
+            Debug.LogError("Failed to activate BootstrapManager");
+        }
+
+        if (BootstrapNetwork_Manager.Instance == null)
+        {
+            Debug.LogError("BootstrapNetwork_Manager.Instance is null!!!!!!");
+            return;
+        }
+        
+        // Changes scenes, unloads main menu scene AND START
+        if (!BootstrapNetwork_Manager.Instance._isLoading) {
+            BootstrapNetwork_Manager.Instance.StartMultiplayerGame();
+        }
     }
 
     public void JoinMultiplayerGame(TMP_InputField hostID)
     {
         if (hostID.text != null) {
-            ConnectionManager._instance.StartConnection(hostID);
+            ConnectionManager.Instance.StartConnection(hostID);
             Bootstrap_Manager.Instance.UnloadLocalScene("MainMenu");
         }
     }
