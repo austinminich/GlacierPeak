@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -37,7 +38,8 @@ public class MainMenu_Controller : MonoBehaviour
         //AudioManager.Instance.PlaySound("Myles Smith - Nice To Meet You", 
             //AudioManager.Instance._musicGrp);
         
-        AudioManager.Instance.PlaySound("AK - HOLD TIGHT", AudioManager.Instance._musicGrp);
+        var clipNames = AudioManager.Instance.GetMusic();
+        AudioManager.Instance.PlaySound(clipNames.ElementAt(Random.Range(0, clipNames.Count)).Key, true, AudioManager.Instance._musicGrp);
     }
 
     public void OpenSubMenu(GameObject menu)
@@ -102,7 +104,7 @@ public class MainMenu_Controller : MonoBehaviour
         OpenSubMenu(_confirmationMenu);
         _gameTitle.gameObject.SetActive(false);
         _backButton.SetActive(false); // I just want to make sure that the button doesnt show on this specific menu
-        AudioManager.Instance.PlaySound("waah", AudioManager.Instance._sfxGrp);
+        AudioManager.Instance.PlaySound("waah", false, AudioManager.Instance._sfxGrp);
     }
 
     public void NotQuitting()

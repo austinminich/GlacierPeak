@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices.WindowsRuntime;
+using Steamworks;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -14,6 +16,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioMixer _mixer;
     [SerializeField] public AudioMixerGroup _masterGrp, _sfxGrp, _musicGrp, _dialoueGrp, _ambientGrp;
     private Dictionary<string, AudioClip> _audioClips = new Dictionary<string, AudioClip>();
+    private Dictionary<string, AudioClip> _musicClips = new Dictionary<string, AudioClip>();
     private List<AudioSource> activeSources = new List<AudioSource>();
 
     private void Awake()
@@ -35,32 +38,48 @@ public class AudioManager : MonoBehaviour
 
     void LoadAudioClips()
     {
-        List<AudioClip> allClips = new List<AudioClip>(); // I hate how i have to do this
-        
-        AudioClip[] clips = Resources.LoadAll<AudioClip>("Sounds/Music");
-        allClips.AddRange(clips);
-        clips = Resources.LoadAll<AudioClip>("Sounds/Effects");
-        allClips.AddRange(clips);
-        Debug.Log($"Loaded {allClips.Count} clips");
+        List<AudioClip> musicClips = new List<AudioClip>();
+        List<AudioClip> sfxClips = new List<AudioClip>();
 
-        foreach (AudioClip clip in allClips)
+        AudioClip[] clips = Resources.LoadAll<AudioClip>("Sounds/Music");
+        musicClips.AddRange(clips);
+        clips = Resources.LoadAll<AudioClip>("Sounds/Effects");
+        sfxClips.AddRange(clips);
+        Debug.Log($"Loaded {musicClips.Count + sfxClips.Count} clips");
+
+        foreach (AudioClip clip in musicClips)
+        {
+            _musicClips[clip.name] = clip;
+        }
+        foreach (AudioClip clip in sfxClips)
         {
             _audioClips[clip.name] = clip;
         }
     }
 
-    public void PlaySound(string clipName, AudioMixerGroup mixerGrp, float volume = 1f, 
+    public void PlaySound(string clipName, bool isMusic, AudioMixerGroup mixerGrp, float volume = 1f, 
         float pitch = 1f, bool loop = false)
     {
-        if (!_audioClips.ContainsKey(clipName))
-        {
-            Debug.LogWarning($"Audio clip {clipName} was not found!");
-            return;
+        if (!isMusic){
+            if (!_audioClips.ContainsKey(clipName))
+            {
+                Debug.LogWarning($"Audio clip {clipName} was not found!");
+                return;
+            }
+        }
+        else {
+            if (!_musicClips.ContainsKey(clipName))
+            {
+                Debug.LogWarning($"Music clip {clipName} was not found!");
+                return;
+            }
         }
 
         GameObject audioObj = new GameObject($"AudioSource_{clipName}");
         AudioSource source = audioObj.AddComponent<AudioSource>();
-        source.clip = _audioClips[clipName];
+        
+        if(isMusic) { source.clip = _musicClips[clipName]; }
+        else { source.clip = _audioClips[clipName]; }
         source.outputAudioMixerGroup = mixerGrp;
         source.volume = volume;
         source.pitch = pitch;
@@ -117,4 +136,8 @@ public class AudioManager : MonoBehaviour
             Instance = null;
         }
     }
+
+    public Dictionary<string, AudioClip> GetMusic() => _musicClips;
+    public Dictionary<string, AudioClip> GetSfx() => _audioClips;
+
 }

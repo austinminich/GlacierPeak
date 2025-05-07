@@ -11,12 +11,12 @@ GameObject:
   - component: {fileID: 3378870825707332440}
   - component: {fileID: 8175392827865007102}
   - component: {fileID: 725529667526205672}
+  - component: {fileID: 5090681843704075011}
   - component: {fileID: -8466518446290163490}
   - component: {fileID: 8917320222050246918}
-  - component: {fileID: 5090681843704075011}
   - component: {fileID: 3155313464279084750}
-  - component: {fileID: 8019049413733960418}
   - component: {fileID: 8164973387692322398}
+  - component: {fileID: 1090504297668505828}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -122,6 +122,31 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &5090681843704075011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2989981152033186797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ab51db4dcac724418aa2c2ceaec7d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: -8466518446290163490}
+  _networkObjectCache: {fileID: 0}
+  _moveSpeed: 5
+  _dashMultiplier: 0
+  _groundCheckRadius: 0.2
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  _maxHealth: 100
+  _attkDmg: 10
+  _attkCooldown: 0.5
+  _playerInput: {fileID: 3155313464279084750}
 --- !u!114 &-8466518446290163490
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -218,31 +243,6 @@ MonoBehaviour:
     X: 0
     Y: 0
     Z: 0
---- !u!114 &5090681843704075011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2989981152033186797}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ab51db4dcac724418aa2c2ceaec7d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _componentIndexCache: 255
-  _addedNetworkObject: {fileID: -8466518446290163490}
-  _networkObjectCache: {fileID: 0}
-  _moveSpeed: 5
-  _dashMultiplier: 0
-  _groundCheckRadius: 0.2
-  _groundLayer:
-    serializedVersion: 2
-    m_Bits: 1
-  _maxHealth: 100
-  _attkDmg: 10
-  _attkCooldown: 0.5
-  _playerInput: {fileID: 3155313464279084750}
 --- !u!114 &3155313464279084750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,28 +273,6 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!95 &8019049413733960418
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2989981152033186797}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!61 &8164973387692322398
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -341,6 +319,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 2}
   m_EdgeRadius: 0.02
+--- !u!114 &1090504297668505828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2989981152033186797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8cac635f24954048aad3a6ff9110beb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _componentIndexCache: 255
+  _addedNetworkObject: {fileID: -8466518446290163490}
+  _networkObjectCache: {fileID: 0}
+  IgnoredParameters: []
+  _animator: {fileID: 0}
+  _synchronizeWhenDisabled: 0
+  _smoothFloats: 1
+  _interpolation: 2
+  _clientAuthoritative: 1
+  _sendToOwner: 0
 --- !u!1 &8300915561393983314
 GameObject:
   m_ObjectHideFlags: 0

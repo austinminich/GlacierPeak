@@ -25,6 +25,7 @@ public class Player : NetworkBehaviour
     private Rigidbody2D _rb;
     private SpriteRenderer _spriteRenderer;
     private Animator _animator;
+    private GameObject _mainCamera;
 
     private Vector2 _moveInput;
     private float _lastAttkTime;
@@ -48,7 +49,7 @@ public class Player : NetworkBehaviour
         _playerInput = GetComponent<PlayerInput>();
         if (_playerInput == null)
         {
-            Debug.LogError("PlayerINput component missing on player prefab!");
+            Debug.LogError("PlayerInput component missing on player prefab!");
             return;
         }
         _playerInput.neverAutoSwitchControlSchemes = true;
@@ -111,6 +112,9 @@ public class Player : NetworkBehaviour
         _rb.linearDamping = 0f; // same as _rb.drag?
         _rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         _rb.interpolation = RigidbodyInterpolation2D.None;
+
+        _mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+        _mainCamera.transform.position = new Vector3(transform.position.x, transform.position.y, _mainCamera.transform.position.z);
 
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _animator = GetComponent<Animator>();
@@ -187,6 +191,9 @@ public class Player : NetworkBehaviour
             //Move player
             float currSpeed = _moveSpeed * (_isDashing ? _dashMultiplier : 1f);
             _rb.linearVelocity = _moveInput.normalized * currSpeed;
+
+            // Update Camera
+            _mainCamera.transform.position = new Vector3(transform.position.x, transform.position.y, _mainCamera.transform.position.z);
 
             if (_moveInput == Vector2.zero) {
                 // No input
