@@ -1,34 +1,73 @@
+using System;
+using HeathenEngineering.SteamworksIntegration;
 using Steamworks;
-using Unity.VisualScripting;
 using UnityEngine;
+using API = HeathenEngineering.SteamworksIntegration.API;
 
+// Add achievments and other Heathenengineering stuff here.
 public class SteamIntegrationManager : MonoBehaviour
 {
-    [SerializeField] private int _appId = 480; // replace with future appid
+    public static SteamIntegrationManager Instance { get; private set; }
+
+    [SerializeField] private FishySteamworks.FishySteamworks _fishySteamworks;
+    private LobbyManager _lobbyManager;
 
     private void Awake()
     {
-        DontDestroyOnLoad(gameObject);
-        try
+        if (Instance != null)
         {
-            if(SteamAPI.Init()) {
-                Debug.Log($"Steamworks initialized successfully. App id: {_appId}");
-            }
-            else {
-                Debug.LogError("Failed to initialize Steamworks. Ensure Steam is running and app id is correct.");
-            }
-        } catch (System.Exception e)
-        {
-            Debug.LogError($"Steamworks init exception: {e.Message}");
+            Destroy(this);
+            return;
         }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+        _lobbyManager = GetComponent<LobbyManager>();
     }
 
-    private void OnDestroy()
+    void Start()
+    {
+        if (_lobbyManager == null) {
+            Debug.LogError($"{this.name} failed to intialize LobbyManager");
+        }
+
+        if (_fishySteamworks == null)
+        {
+            Debug.LogError($"{this.name} doesn't have FishySteamworks assigned in the inspector!");
+        }
+
+        _lobbyManager.evtCreated.AddListener(OnLobbyCreated);
+        _lobbyManager.evtEnterSuccess.AddListener(OnLobbyEntered);
+        _lobbyManager.evtEnterFailed.AddListener(OnLobbyEnterFailed);
+    }
+
+    public void CreateLobby(int maxPlayers = 4)
+    {
+        Debug.Log("Creating steam lobby...");
+        _lobbyManager.Create();
+    }
+
+    private void OnLobbyCreated(LobbyData arg0)
+    {
+        Debug.Log("Lobby created");
+    }
+
+    private void OnLobbyEntered(LobbyData arg0)
+    {
+        Debug.Log("Entered lobby");
+    }
+
+    private void OnLobbyEnterFailed(EChatRoomEnterResponse arg0)
+    {
+        Debug.LogWarning("Failed to enter lobby");
+    }
+
+    private void OnApplicationQuit()
     {
         if(SteamAPI.IsSteamRunning())
         {
-            SteamAPI.Shutdown();
-            Debug.Log("Steamworks shutdown.");
+            #if !UNITY_EDITOR
+                SteamAPI.Shutdown();
+            #endif
         }
     }
 }

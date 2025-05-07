@@ -1,15 +1,6 @@
 using System.Collections.Generic;
-using FishNet.Managing.Scened;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
-using HeathenEngineering.SteamworksIntegration;
-using HeathenEngineering.SteamworksIntegration.API;
-using UnityEditor.MemoryProfiler;
-using System.Threading.Tasks;
-using System.Collections;
-using FishNet;
-using FishNet.Managing.Server;
 
 public class MainMenu_Controller : MonoBehaviour
 {
@@ -98,7 +89,7 @@ public class MainMenu_Controller : MonoBehaviour
     public void OnStartMultiplayerGameButton()
     {   
         // clicked audio?
-        GameManager.Instance.CreateLobby();
+        SteamIntegrationManager.Instance.CreateLobby();
     }
 
     public void JoinMultiplayerGame(TMP_InputField hostID)

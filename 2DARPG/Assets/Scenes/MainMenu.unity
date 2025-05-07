@@ -129,6 +129,8 @@ GameObject:
   m_Component:
   - component: {fileID: 32459447}
   - component: {fileID: 32459446}
+  - component: {fileID: 32459448}
+  - component: {fileID: 32459449}
   m_Layer: 0
   m_Name: SteamIntegrationManager
   m_TagString: Untagged
@@ -148,7 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5b3f86debf9b8b47b9ef3a6e849f758, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _appId: 480
+  _fishySteamworks: {fileID: 1543997139}
 --- !u!4 &32459447
 Transform:
   m_ObjectHideFlags: 0
@@ -164,6 +166,112 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &32459448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32459445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4882e1f0baaa18a45836edebb1e6b881, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings: {fileID: 11400000, guid: 79a1f37dcd636fe4ba96ee1bbc5caf4d, type: 2}
+  evtSteamInitialized:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 853766263}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  evtSteamInitializationError:
+    m_PersistentCalls:
+      m_Calls: []
+  evtLobbyInviteArgumentDetected:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &32459449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32459445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f314bc6f3466b54da82e29cdd36fe44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates: 
+  searchArguments:
+    slots: -1
+    distance: 1
+    nearValues: []
+    numericFilters: []
+    stringFilters: []
+  createArguments:
+    usageHint: 2
+    name: 
+    slots: 8
+    type: 1
+    metadata: []
+    richPresenceFields: []
+  richPresenceFields: []
+  evtLobbyInvite:
+    m_PersistentCalls:
+      m_Calls: []
+  evtChatMsgReceived:
+    m_PersistentCalls:
+      m_Calls: []
+  evtFound:
+    m_PersistentCalls:
+      m_Calls: []
+  evtEnterSuccess:
+    m_PersistentCalls:
+      m_Calls: []
+  evtEnterFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  evtCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  evtCreateFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  evtQuickMatchFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  evtDataUpdated:
+    m_PersistentCalls:
+      m_Calls: []
+  evtLeave:
+    m_PersistentCalls:
+      m_Calls: []
+  evtAskedToLeave:
+    m_PersistentCalls:
+      m_Calls: []
+  evtGameCreated:
+    m_PersistentCalls:
+      m_Calls: []
+  evtUserJoined:
+    m_PersistentCalls:
+      m_Calls: []
+  evtUserLeft:
+    m_PersistentCalls:
+      m_Calls: []
+  evtAuthenticationSessionResult:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &184374621
 GameObject:
   m_ObjectHideFlags: 0
@@ -603,7 +711,6 @@ GameObject:
   m_Component:
   - component: {fileID: 398174658}
   - component: {fileID: 398174659}
-  - component: {fileID: 398174660}
   - component: {fileID: 398174661}
   m_Layer: 0
   m_Name: NetworkLobbyManager
@@ -644,83 +751,11 @@ MonoBehaviour:
   _networkObjectCache: {fileID: 0}
   _playerPrefabs:
   - {fileID: -8466518446290163490, guid: d23d5a9102e2cb347b53fc68badf2879, type: 3}
-  _lobbyManager: {fileID: 398174660}
+  _lobbyManager: {fileID: 32459449}
   _connectedClients:
     NetworkManager: {fileID: 0}
     NetworkBehaviour: {fileID: 0}
     Collection: 
---- !u!114 &398174660
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 398174657}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0f314bc6f3466b54da82e29cdd36fe44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Delegates: 
-  searchArguments:
-    slots: -1
-    distance: 1
-    nearValues: []
-    numericFilters: []
-    stringFilters: []
-  createArguments:
-    usageHint: 2
-    name: 
-    slots: 8
-    type: 0
-    metadata: []
-    richPresenceFields: []
-  richPresenceFields: []
-  evtLobbyInvite:
-    m_PersistentCalls:
-      m_Calls: []
-  evtChatMsgReceived:
-    m_PersistentCalls:
-      m_Calls: []
-  evtFound:
-    m_PersistentCalls:
-      m_Calls: []
-  evtEnterSuccess:
-    m_PersistentCalls:
-      m_Calls: []
-  evtEnterFailed:
-    m_PersistentCalls:
-      m_Calls: []
-  evtCreated:
-    m_PersistentCalls:
-      m_Calls: []
-  evtCreateFailed:
-    m_PersistentCalls:
-      m_Calls: []
-  evtQuickMatchFailed:
-    m_PersistentCalls:
-      m_Calls: []
-  evtDataUpdated:
-    m_PersistentCalls:
-      m_Calls: []
-  evtLeave:
-    m_PersistentCalls:
-      m_Calls: []
-  evtAskedToLeave:
-    m_PersistentCalls:
-      m_Calls: []
-  evtGameCreated:
-    m_PersistentCalls:
-      m_Calls: []
-  evtUserJoined:
-    m_PersistentCalls:
-      m_Calls: []
-  evtUserLeft:
-    m_PersistentCalls:
-      m_Calls: []
-  evtAuthenticationSessionResult:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!114 &398174661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -939,8 +974,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _networkManager: {fileID: 1543997136}
-  _fishySteamworks: {fileID: 1543997135}
-  _lobbyManager: {fileID: 0}
+  _fishySteamworks: {fileID: 1543997139}
+  _lobbyManager: {fileID: 32459449}
 --- !u!4 &495120018
 Transform:
   m_ObjectHideFlags: 0
@@ -951,6 +986,37 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 679.26636, y: 375.87122, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &499724859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 499724860}
+  m_Layer: 0
+  m_Name: ------------------------------------------------------------------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &499724860
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499724859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 747.7622, y: 381.80414, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1896,7 +1962,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &853766264
 Transform:
   m_ObjectHideFlags: 0
@@ -3678,8 +3744,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1543997137}
   - component: {fileID: 1543997136}
-  - component: {fileID: 1543997135}
   - component: {fileID: 1543997138}
+  - component: {fileID: 1543997139}
   m_Layer: 0
   m_Name: NetworkManager
   m_TagString: Untagged
@@ -3687,23 +3753,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1543997135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1543997134}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28b19962fe839804180bd02ce1a545f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _serverBindAddress: 
-  _port: 7770
-  _maximumClients: 9001
-  _peerToPeer: 1
-  _clientAddress: 
 --- !u!114 &1543997136
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3750,7 +3799,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34e4a322dca349547989b14021da4e23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Transport: {fileID: 1543997135}
+  Transport: {fileID: 1543997139}
   _intermediateLayer: {fileID: 0}
   _latencySimulator:
     _enabled: 0
@@ -3758,6 +3807,23 @@ MonoBehaviour:
     _latency: 0
     _outOfOrder: 0
     _packetLoss: 0
+--- !u!114 &1543997139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1543997134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28b19962fe839804180bd02ce1a545f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _serverBindAddress: 
+  _port: 7770
+  _maximumClients: 8
+  _peerToPeer: 1
+  _clientAddress: 
 --- !u!1 &1572616950
 GameObject:
   m_ObjectHideFlags: 0
@@ -3894,6 +3960,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1572616950}
   m_CullTransparentMesh: 1
+--- !u!1 &1592482655
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1592482656}
+  m_Layer: 0
+  m_Name: -------------------- DontDestroyOnLoad Objects ----------------
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1592482656
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592482655}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 747.7622, y: 381.80414, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1714243925
 GameObject:
   m_ObjectHideFlags: 0
@@ -4210,7 +4307,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ee3b02ee36da454e85144810f52c257, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _fishySteamworks: {fileID: 1543997135}
+  _fishySteamworks: {fileID: 1543997139}
 --- !u!1 &1881700536
 GameObject:
   m_ObjectHideFlags: 0
@@ -5427,6 +5524,7 @@ SceneRoots:
   - {fileID: 1957700262}
   - {fileID: 252995338}
   - {fileID: 1188925536}
+  - {fileID: 1592482656}
   - {fileID: 1817279205}
   - {fileID: 398174658}
   - {fileID: 2053803434}
@@ -5435,3 +5533,4 @@ SceneRoots:
   - {fileID: 1543997137}
   - {fileID: 32459447}
   - {fileID: 495120018}
+  - {fileID: 499724860}

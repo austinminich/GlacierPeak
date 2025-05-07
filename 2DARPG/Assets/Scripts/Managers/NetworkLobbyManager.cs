@@ -8,7 +8,6 @@ using FishNet.Object;
 using FishNet.Object.Synchronizing;
 using HeathenEngineering.SteamworksIntegration;
 using Steamworks;
-using TMPro;
 using UnityEngine;
 
 public class NetworkLobbyManager : NetworkBehaviour
@@ -16,7 +15,7 @@ public class NetworkLobbyManager : NetworkBehaviour
     public static NetworkLobbyManager Instance { get; private set; }
 
     [SerializeField] private NetworkObject[] _playerPrefabs; // prefabs for each 'class'
-    [SerializeField] private HeathenEngineering.SteamworksIntegration.LobbyManager _lobbyManager;
+    [SerializeField] private LobbyManager _lobbyManager;
     private LobbyData? _currentLobby;
     private Dictionary<int, int> _characterChoices = new Dictionary<int, int>();
     [AllowMutableSyncType] private SyncList<int> _connectedClients = new SyncList<int>();
@@ -36,8 +35,9 @@ public class NetworkLobbyManager : NetworkBehaviour
         _fishSceneManager = InstanceFinder.NetworkManager.SceneManager;
     }
 
-    private void Start()
+    public void Start()
     {
+        Debug.Log($"{this.name} starting...");
         _lobbyManager.evtCreated.AddListener(OnLobbyCreated);
         _lobbyManager.evtEnterSuccess.AddListener(OnLobbyEntered);
         _lobbyManager.evtEnterFailed.AddListener(OnLobbyEnterFailed);

@@ -24,13 +24,11 @@ public class AudioManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(this);
+        LoadAudioClips();
     }
 
     public void Start()
     {
-        // Load audio files
-        LoadAudioClips();
-
         // Load users' sound settings
         // TODO:
     }
