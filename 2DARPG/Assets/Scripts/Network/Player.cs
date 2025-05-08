@@ -161,6 +161,10 @@ public class Player : NetworkBehaviour
             case "Look":
                 break;
 
+            case "Pause":
+                PauseMenu_Controller.Instance.OpenPauseMenu();
+                break;
+
             default:
                 Debug.Log($"Unahndled input for action: {context.action.name}");
                 break;
@@ -224,7 +228,7 @@ public class Player : NetworkBehaviour
     // [ServerRpc(RequireOwnership = true)]
     private void ServerAttack()
     {
-        throw new NotImplementedException();
+        //throw new NotImplementedException();
     }
 
     [ServerRpc(RequireOwnership = true)] // Owner of this object (player) sending the following method as a message to the server

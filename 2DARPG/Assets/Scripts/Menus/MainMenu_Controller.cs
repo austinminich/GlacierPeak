@@ -3,7 +3,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 
-public class MainMenu_Controller : MonoBehaviour
+public class MainMenu_Controller : GameMenu
 {
     public static MainMenu_Controller Instance { get; private set; }
 
@@ -20,12 +20,9 @@ public class MainMenu_Controller : MonoBehaviour
     [Header("Navigation")]
     [SerializeField] GameObject _backButton;
 
-    private Stack<GameObject> _menuStack;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        _menuStack = new Stack<GameObject>();
         _menuStack.Push(_mainMenu);
 
         _gameVersion.text = "Version: " + Application.version.ToString();
@@ -42,6 +39,13 @@ public class MainMenu_Controller : MonoBehaviour
         AudioManager.Instance.PlaySound(clipNames.ElementAt(Random.Range(0, clipNames.Count)).Key, true, AudioManager.Instance._musicGrp);
     }
 
+    public override void OpenSubMenu(GameObject menu)
+    {
+        base.OpenSubMenu(menu);
+        if (_menuStack.Count >= 1)
+            _backButton.SetActive(true);
+    }
+/*
     public void OpenSubMenu(GameObject menu)
     {
         _menuStack.Peek().SetActive(false);
@@ -55,6 +59,7 @@ public class MainMenu_Controller : MonoBehaviour
             Debug.LogError("Menustack got to size " + _menuStack.Count.ToString());
         }
     }
+    */
 
     public void UpdateLobbyUI(string status)
     {
