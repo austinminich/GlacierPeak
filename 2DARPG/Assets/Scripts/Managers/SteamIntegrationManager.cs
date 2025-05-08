@@ -15,7 +15,7 @@ public class SteamIntegrationManager : MonoBehaviour
     private NetworkManager _networkManager;
     private LobbyManager _lobbyManager;
     private LobbyData _selectedLobby;
-    private HostGame _hostGame;
+    private NetworkGameManager _hostGame;
 
     private void Awake()
     {
@@ -50,7 +50,7 @@ public class SteamIntegrationManager : MonoBehaviour
         _lobbyManager.evtEnterFailed.AddListener(OnLobbyEnterFailed);
         _lobbyManager.evtGameCreated.AddListener(LobbyGameServerEvent);
 
-        _hostGame = GameObject.FindObjectsByType<HostGame>(FindObjectsSortMode.None)[0];
+        _hostGame = GameObject.FindObjectsByType<NetworkGameManager>(FindObjectsSortMode.None)[0];
         if (_hostGame == null) {
             Debug.LogError($"{this.name} could not find HostGame object!");
         }
