@@ -28,7 +28,7 @@ public class PauseMenu_Controller : GameMenu
             return;
         }
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        DontDestroyOnLoad(this.gameObject);
     }
 
     private void Start()
