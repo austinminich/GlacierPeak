@@ -1,11 +1,16 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HUDManager : MonoBehaviour
 {
     public static HUDManager Instance;
 
-    [SerializeField] private GameObject _playerHealthBar, _playerEnergyBar;
+    [SerializeField] private HUD_CharacterPanel _charPanel;
+    [SerializeField] private HUD_Minimap _minimap;
+    [SerializeField] private HorizontalLayoutGroup _partyMemberSpace;
+    
+    private HUD_PartyMember[] _partyMembers;
 
     private void Awake()
     {
@@ -16,19 +21,13 @@ public class HUDManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        if (_charPanel == null) { Debug.LogError($"{this.name} CharacterPanel is missing in inspector!"); }
+        if (_partyMemberSpace == null) { Debug.LogError($"{this.name} Horizontal layout group for party is missing in inspector!"); }
+        if (_minimap == null) { Debug.LogError($"{this.name} minimap is missing in inspector!"); }
     }
 
 
-    public static void SetHealth(string currHealth, string maxHealth)
-    {
-        var text = Instance._playerHealthBar.GetComponent<TMP_Text>();
-        text.text = $"{currHealth}/{maxHealth}";
-    }
-
-    public static void SetEnergy(string currEnergy, string maxEnergy)
-    {
-        var text = Instance._playerEnergyBar.GetComponentInChildren<TMP_Text>();
-        text.text = $"{currEnergy}/{maxEnergy}";
-    }
+    
 
 }
